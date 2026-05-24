@@ -1,0 +1,9 @@
+flowchart LR
+  A["HTTP Function: ingest receipt"] --> B["Cloud Storage: raw payload"]
+  B --> C["Eventarc: object finalized"]
+  C --> D["Processing Function"]
+  D --> E["Firestore: processed state"]
+  D --> F["Pub/Sub: receipt processed event"]
+  F --> G["Notification Function"]
+  D --> H["Cloud Logging"]
+
